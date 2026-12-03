@@ -57,6 +57,7 @@ test:
 production:
   primary: &primary_production
     <<: *default
+    host: <%= ENV["RA_EVENTS_DATABASE_HOST"] %>
     database: ra_events_production
     username: ra_events
     password: <%= ENV["RA_EVENTS_DATABASE_PASSWORD"] %>
