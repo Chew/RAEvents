@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Events</h1>
+  <%= link_to "Create", new_event_path, class: "btn btn-primary" %>
+</div>
+
+<% if @events.empty? %>
+  <p class="text-muted">No events imported yet.</p>
+<% else %>
+  <table class="table align-middle">
+    <thead><tr><th></th><th>Title</th><th>State</th><th>Achievements</th><th>Active</th></tr></thead>
+    <tbody>
+      <% @events.each do |event| %>
+        <tr>
+          <td><%= image_tag event.badge_url, width: 48, height: 48, alt: "" if event.badge_url.present? %></td>
+          <td><%= link_to event.title, event %></td>
+          <td><%= event.state %></td>
+          <td><%= event.event_achievements.size %></td>
+          <td><%= event.active_from&.to_date %> – <%= event.active_through&.to_date %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

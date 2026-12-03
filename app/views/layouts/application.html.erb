@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html data-bs-theme="dark">
   <head>
     <title><%= content_for(:title) || "Ra Events" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,6 +24,16 @@
   </head>
 
   <body>
-    <%= yield %>
+    <nav class="navbar bg-body-tertiary mb-4">
+      <div class="container">
+        <%= link_to "RA Events", root_path, class: "navbar-brand" %>
+      </div>
+    </nav>
+    <main class="container">
+      <% flash.each do |type, message| %>
+        <div class="alert alert-<%= type == "alert" ? "danger" : "success" %>"><%= message %></div>
+      <% end %>
+      <%= yield %>
+    </main>
   </body>
 </html>

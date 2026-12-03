@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1><%= @event.title %></h1>
+    <p class="text-muted mb-0">
+      <%= @event.state %> · <%= @event.players_total %> players ·
+      <%= @event.active_from&.to_date %> – <%= @event.active_through&.to_date %>
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <%= button_to "Sync", event_path(@event), method: :patch, class: "btn btn-outline-primary" %>
+    <%= button_to "Delete", event_path(@event), method: :delete, class: "btn btn-outline-danger",
+          form: { data: { turbo_confirm: "Delete this event and its achievements locally?" } } %>
+  </div>
+</div>
+<p><%= link_to "Back to events", events_path %></p>
+
+<table class="table align-middle">
+  <thead><tr><th></th><th>Title</th><th>Description</th><th>Points</th><th>Active</th><th>Source</th></tr></thead>
+  <tbody>
+    <% @achievements.each do |a| %>
+      <tr>
+        <td><%= image_tag a.badge_url, width: 48, height: 48, alt: "" if a.badge_url.present? %></td>
+        <td><%= a.title %></td>
+        <td><%= a.decorator %><br /><%= a.description %></td>
+        <td><%= a.points %></td>
+        <td><%= a.active_from&.to_date %> – <%= a.active_until&.to_date %></td>
+        <td>
+          <% if a.source_achievement_id %>
+            <%= link_to "##{a.source_achievement_id}", "https://retroachievements.org/achievement/#{a.source_achievement_id}", target: "_blank", rel: "noopener" %>
+          <% else %>—<% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,23 @@
+<h1>Import an event</h1>
+<p><%= link_to "Back to events", events_path %></p>
+
+<% if @pending.empty? %>
+  <p class="text-muted">Every event on RetroAchievements has been imported.</p>
+<% else %>
+  <table class="table align-middle">
+    <thead><tr><th></th><th>Title</th><th>State</th><th></th></tr></thead>
+    <tbody>
+      <% @pending.each do |event| %>
+        <% a = event["attributes"] %>
+        <tr>
+          <td><%= image_tag a["badgeUrl"], width: 48, height: 48, alt: "" if a["badgeUrl"].present? %></td>
+          <td><%= a["title"] %></td>
+          <td><%= a["state"] %></td>
+          <td class="text-end">
+            <%= button_to "Create", events_path(ra_id: event["id"]), method: :post, class: "btn btn-sm btn-primary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
