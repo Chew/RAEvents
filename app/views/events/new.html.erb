@@ -9,6 +9,7 @@
     <tbody>
       <% @pending.each do |event| %>
         <% a = event["attributes"] %>
+        <% next if a['state'] == 'concluded' # we only want active or evergreen %>
         <tr>
           <td><%= image_tag a["badgeUrl"], width: 48, height: 48, alt: "" if a["badgeUrl"].present? %></td>
           <td><%= a["title"] %></td>

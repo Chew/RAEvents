@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_055218) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_061000) do
   create_table "event_achievements", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
     t.bigint "event_id", null: false
     t.integer "ra_id"
@@ -25,6 +25,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_055218) do
     t.datetime "active_until"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "collected", default: false, null: false
+    t.string "potential_achievements"
     t.index ["event_id"], name: "index_event_achievements_on_event_id"
     t.index ["ra_id"], name: "index_event_achievements_on_ra_id", unique: true
   end

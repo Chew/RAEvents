@@ -7,15 +7,26 @@
     </p>
   </div>
   <div class="d-flex gap-2">
+    <%= link_to "View on RA", "https://retroachievements.org/event/#{@event.ra_id}", class: "btn btn-outline-secondary" %>
     <%= button_to "Sync", event_path(@event), method: :patch, class: "btn btn-outline-primary" %>
     <%= button_to "Delete", event_path(@event), method: :delete, class: "btn btn-outline-danger",
           form: { data: { turbo_confirm: "Delete this event and its achievements locally?" } } %>
   </div>
 </div>
-<p><%= link_to "Back to events", events_path %></p>
+<p>
+  <%= link_to "Back to events", events_path %>
+  <% if @collected_count > 0 %>
+    ·
+    <% if @show_collected %>
+      <%= link_to "Hide collected (#{@collected_count})", event_path(@event) %>
+    <% else %>
+      <%= link_to "Show collected (#{@collected_count})", event_path(@event, collected: 1) %>
+    <% end %>
+  <% end %>
+</p>
 
 <table class="table align-middle">
-  <thead><tr><th></th><th>Title</th><th>Description</th><th>Points</th><th>Active</th><th>Source</th></tr></thead>
+  <thead><tr><th></th><th>Title</th><th>Description</th><th>Points</th><th>Active</th><th>Source</th><th></th></tr></thead>
   <tbody>
     <% @achievements.each do |a| %>
       <tr>
@@ -23,11 +34,31 @@
         <td><%= a.title %></td>
         <td><%= a.decorator %><br /><%= a.description %></td>
         <td><%= a.points %></td>
-        <td><%= a.active_from&.to_date %> – <%= a.active_until&.to_date %></td>
+        <% if Time.now.between?(a.active_from&.to_date || Time.now - 1, a.active_until&.to_date || Time.now + 1) %>
+          <td>Yes</td>
+        <% else %>
+          <td>No</td>
+        <% end %>
         <td>
           <% if a.source_achievement_id %>
             <%= link_to "##{a.source_achievement_id}", "https://retroachievements.org/achievement/#{a.source_achievement_id}", target: "_blank", rel: "noopener" %>
+          <% elsif a.potential_achievement_ids.any? %>
+            <span class="text-muted small">One of:</span>
+            <% a.potential_achievement_ids.each do |id| %>
+              <%= link_to "##{id}", "https://retroachievements.org/achievement/#{id}", target: "_blank", rel: "noopener" %>
+            <% end %>
           <% else %>—<% end %>
+          <% if a.source_achievement_id.nil? %>
+            <%= form_with model: a, url: event_achievement_path(a), method: :patch, class: "d-flex gap-1 mt-1" do |f| %>
+              <%= f.text_field :potential_achievements, class: "form-control form-control-sm", placeholder: "1,2,3", size: 12 %>
+              <%= f.submit "Save", class: "btn btn-sm btn-outline-secondary" %>
+            <% end %>
+          <% end %>
+        </td>
+        <td>
+          <%= button_to (a.collected? ? "Uncollect" : "Collect"), event_achievement_path(a),
+                method: :patch, params: { event_achievement: { collected: !a.collected? } },
+                class: "btn btn-sm btn-outline-success" %>
         </td>
       </tr>
     <% end %>

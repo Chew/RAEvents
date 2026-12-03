@@ -7,7 +7,10 @@ class EventsController < ApplicationController
 
   def show
     @event = Event.find(params[:id])
+    @show_collected = params[:collected] == "1"
+    @collected_count = @event.event_achievements.where(collected: true).count
     @achievements = @event.event_achievements.order(:active_from, :id)
+    @achievements = @achievements.uncollected unless @show_collected
   end
 
   # Lists events available on RA that have not been imported yet.
