@@ -11,7 +11,7 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
-  create_table "achievement_games", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+  create_table "achievement_games", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "achievement_id", null: false
     t.bigint "game_id", null: false
     t.datetime "created_at", null: false
@@ -21,7 +21,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
     t.index ["game_id"], name: "index_achievement_games_on_game_id"
   end
 
-  create_table "achievements", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+  create_table "achievements", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.integer "ra_id", null: false
     t.string "title"
     t.text "description"
@@ -47,7 +47,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
     t.index ["ra_id"], name: "index_achievements_on_ra_id", unique: true
   end
 
-  create_table "event_achievements", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+  create_table "event_achievements", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "event_id", null: false
     t.integer "ra_id"
     t.integer "source_achievement_id"
@@ -67,7 +67,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
     t.index ["ra_id"], name: "index_event_achievements_on_ra_id", unique: true
   end
 
-  create_table "events", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+  create_table "events", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.integer "ra_id"
     t.string "title"
     t.string "sort_title"
@@ -82,7 +82,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
     t.index ["ra_id"], name: "index_events_on_ra_id", unique: true
   end
 
-  create_table "game_systems", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+  create_table "game_systems", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "game_id", null: false
     t.bigint "system_id", null: false
     t.datetime "created_at", null: false
@@ -92,7 +92,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
     t.index ["system_id"], name: "index_game_systems_on_system_id"
   end
 
-  create_table "games", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+  create_table "games", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.integer "ra_id", null: false
     t.string "title"
     t.string "sort_title"
@@ -117,7 +117,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
     t.index ["ra_id"], name: "index_games_on_ra_id", unique: true
   end
 
-  create_table "systems", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
+  create_table "systems", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.integer "ra_id", null: false
     t.string "name"
     t.string "name_full"
