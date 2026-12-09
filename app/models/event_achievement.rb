@@ -1,5 +1,6 @@
 class EventAchievement < ApplicationRecord
   belongs_to :event
+  belongs_to :source_achievement, class_name: "Achievement", primary_key: :ra_id, foreign_key: :source_achievement_id, optional: true
 
   scope :uncollected, -> { where(collected: false) }
 
@@ -13,6 +14,17 @@ class EventAchievement < ApplicationRecord
 
   def potential_achievement_ids
     potential_achievements.to_s.split(",").map(&:to_i)
+  end
+
+  def source_game_titles
+    return [] if source_achievement.nil?
+
+    source_achievement.games.filter_map do |game|
+      next if game.title.nil?
+
+      system = game.systems.first
+      system&.name_short.present? ? "#{game.title} (#{system.name_short})" : game.title
+    end
   end
 
   private

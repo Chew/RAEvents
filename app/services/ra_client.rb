@@ -17,6 +17,16 @@ class RaClient
     paginate("/events/#{ra_id}/event-achievements")
   end
 
+  def achievements(ra_ids)
+    body = get("/achievements", "filter[id]" => Array(ra_ids).join(","), "include" => "games", "page[size]" => PAGE_SIZE)
+    { achievements: body["data"] || [], games: body["included"] || [] }
+  end
+
+  def games(ra_ids)
+    body = get("/games", "filter[id]" => Array(ra_ids).join(","), "include" => "system", "page[size]" => PAGE_SIZE)
+    { games: body["data"] || [], systems: body["included"] || [] }
+  end
+
   private
 
   def paginate(path, params = {})

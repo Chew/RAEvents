@@ -31,7 +31,13 @@
     <% @achievements.each do |a| %>
       <tr>
         <td><%= image_tag a.badge_url, width: 48, height: 48, alt: "" if a.badge_url.present? %></td>
-        <td><%= a.title %></td>
+        <td>
+          <%= a.title %>
+          <% game_titles = a.source_game_titles %>
+          <% if game_titles.any? %>
+            <div class="text-muted small"><%= game_titles.join(", ") %></div>
+          <% end %>
+        </td>
         <td><%= a.decorator %><br /><%= a.description %></td>
         <td><%= a.points %></td>
         <% if Time.now.between?(a.active_from&.to_date || Time.now - 1, a.active_until&.to_date || Time.now + 1) %>

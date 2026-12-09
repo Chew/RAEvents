@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    image: ra_events
+    container_name: ra_events
+    ports:
+      - "8345:80"
+    environment:
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+    restart: unless-stopped

@@ -9,7 +9,7 @@ class EventsController < ApplicationController
     @event = Event.find(params[:id])
     @show_collected = params[:collected] == "1"
     @collected_count = @event.event_achievements.where(collected: true).count
-    @achievements = @event.event_achievements.order(:active_from, :id)
+    @achievements = @event.event_achievements.includes(source_achievement: { games: :systems }).order(:active_from, :id)
     @achievements = @achievements.uncollected unless @show_collected
   end
 

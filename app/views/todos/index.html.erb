@@ -1,20 +1,59 @@
 <h1>To-do</h1>
 
+<div class="btn-group btn-group-sm mb-3" role="group" aria-label="Group by">
+  <% @groupings.each do |key, label| %>
+    <%= link_to label, todo_path(group: key), class: "btn #{@grouping == key ? 'btn-primary' : 'btn-outline-primary'}" %>
+  <% end %>
+</div>
+
 <% if @groups.empty? %>
   <p class="text-muted">Nothing to do right now.</p>
 <% end %>
 
-<% @groups.each do |event, achievements| %>
-  <h2 class="h4 mt-4"><%= link_to event.title, event_path(event) %></h2>
+<% @groups.each do |heading, achievements| %>
+  <h2 class="h4 mt-4">
+    <% if heading.is_a?(Event) %>
+      <%= link_to heading.title, event_path(heading) %>
+    <% elsif @grouping == "points" %>
+      <%= heading.nil? ? "No points" : "#{heading} points" %>
+    <% else %>
+      <%= heading %>
+    <% end %>
+  </h2>
   <table class="table align-middle">
-    <thead><tr><th></th><th>Title</th><th>Description</th><th>Points</th><th>Source</th><th></th></tr></thead>
+    <thead>
+    <tr>
+      <th></th>
+      <th>Title</th>
+      <th>Description</th>
+      <% if @grouping != "points" %>
+        <th>Points</th>
+      <% end %>
+      <% if @grouping != "event" %>
+        <th>Event</th>
+      <% end %>
+      <th>Source</th>
+      <th></th>
+    </tr>
+    </thead>
     <tbody>
       <% achievements.each do |a| %>
         <tr>
           <td><%= image_tag a.badge_url, width: 48, height: 48, alt: "" if a.badge_url.present? %></td>
-          <td><%= a.title %></td>
+          <td>
+            <%= a.title %>
+            <% game_titles = a.source_game_titles %>
+            <% if game_titles.any? %>
+              <div class="text-muted small"><%= game_titles.join(", ") %></div>
+            <% end %>
+          </td>
           <td><%= a.decorator %><br /><%= a.description %></td>
-          <td><%= a.points %></td>
+          <% if @grouping != "points" %>
+            <td><%= a.points %></td>
+          <% end %>
+          <% if @grouping != "event" %>
+            <td><%= link_to a.event.title, event_path(a.event) %></td>
+          <% end %>
           <td>
             <% if a.source_achievement_id %>
               <%= link_to "##{a.source_achievement_id}", "https://retroachievements.org/achievement/#{a.source_achievement_id}", target: "_blank", rel: "noopener" %>
