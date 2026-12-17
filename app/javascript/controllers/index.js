@@ -4,5 +4,8 @@
 
 import { application } from "./application"
 
+import EventFilterController from "./event_filter_controller"
+application.register("event-filter", EventFilterController)
+
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)

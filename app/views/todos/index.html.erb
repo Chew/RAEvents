@@ -2,9 +2,28 @@
 
 <div class="btn-group btn-group-sm mb-3" role="group" aria-label="Group by">
   <% @groupings.each do |key, label| %>
-    <%= link_to label, todo_path(group: key), class: "btn #{@grouping == key ? 'btn btn-solid theme-primary' : 'btn-outline theme-primary'}" %>
+    <%= link_to label, todo_path(group: key, events: params[:events]), class: "btn #{@grouping == key ? 'btn btn-solid theme-primary' : 'btn-outline theme-primary'}" %>
   <% end %>
 </div>
+
+<% unless @grouping == "event" %>
+  <%= form_with url: todo_path, method: :get, class: "d-flex align-items-center gap-2 mb-3",
+                data: { controller: "event-filter", action: "submit->event-filter#apply" } do |_| %>
+    <%= hidden_field_tag :group, @grouping, id: nil %>
+    <%= hidden_field_tag :events, @selected_event_ids.join(","), id: nil, data: { event_filter_target: "events" } %>
+
+    <label for="event-filter-input" class="form-label mb-0">Events</label>
+    <div class="combobox-control" data-bs-toggle="combobox" data-bs-multiple="true">
+      <input class="form-ghost combobox-input" id="event-filter-input" placeholder="Select events">
+    </div>
+    <div class="menu" aria-label="Events">
+      <% @events.each do |event| %>
+        <button class="menu-item<%= " selected" if @selected_event_ids.include?(event.id) %>" type="button" data-bs-value="<%= event.id %>"><%= event.title %></button>
+      <% end %>
+    </div>
+    <button class="btn" type="submit">Filter</button>
+  <% end %>
+<% end %>
 
 <% if @groups.empty? %>
   <p class="text-muted">Nothing to do right now.</p>

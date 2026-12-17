@@ -7,10 +7,19 @@ class TodosController < ApplicationController
     achievements = EventAchievement.uncollected.with_source
                                    .includes(:event, source_achievement: { games: :systems })
                                    .order(:active_from, :id).select(&:active?)
+    @events = achievements.map(&:event).uniq.sort_by { |event| event.title.to_s }
+    @selected_event_ids = selected_event_ids(@events)
+    achievements = achievements.select { |a| @selected_event_ids.include?(a.event_id) } unless @grouping == "event"
     @groups = group_achievements(achievements, @grouping)
   end
 
   private
+
+  def selected_event_ids(events)
+    return events.map(&:id) unless params.key?(:events)
+
+    params[:events].to_s.split(",").map(&:to_i)
+  end
 
   def group_achievements(achievements, grouping)
     case grouping

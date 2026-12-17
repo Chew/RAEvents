@@ -54,6 +54,60 @@ class TodosControllerTest < ActionDispatch::IntegrationTest
     assert_equal ["Event A"], headings
   end
 
+  test "event filter is hidden when grouping by event" do
+    get todo_path
+
+    assert_response :success
+    assert_select "[data-controller=event-filter]", count: 0
+  end
+
+  test "event filter lists events with all selected by default" do
+    get todo_path(group: "points")
+
+    assert_response :success
+    assert_select "[data-controller=event-filter]"
+    assert_select "button.menu-item.selected[data-bs-value=?]", @event.id.to_s, text: "Event A"
+  end
+
+  test "events param restricts todos when grouping by points" do
+    other = Event.create!(ra_id: 2, title: "Event B")
+    create_todo(event: other, title: "Other Todo", points: 3)
+
+    get todo_path(group: "points", events: @event.id.to_s)
+
+    assert_response :success
+    assert_equal ["10 points", "5 points"], headings
+    assert_equal ["Genesis Todo"], row_titles(0)
+    assert_equal ["Snes Todo", "Unsourced Todo"], row_titles(1)
+    assert_select "button.menu-item.selected", count: 1
+  end
+
+  test "comma separated events param selects several events" do
+    other = Event.create!(ra_id: 2, title: "Event B")
+    create_todo(event: other, title: "Other Todo", potential_achievements: "9", points: 3)
+
+    get todo_path(group: "system", events: "#{@event.id},#{other.id}")
+
+    assert_response :success
+    assert_equal ["Genesis", "SNES", "No system"], headings
+    assert_equal ["Unsourced Todo", "Other Todo"], row_titles(2)
+  end
+
+  test "empty events param shows no todos" do
+    get todo_path(group: "points", events: "")
+
+    assert_response :success
+    assert_equal [], headings
+  end
+
+  test "events param is ignored when grouping by event" do
+    get todo_path(events: "999")
+
+    assert_response :success
+    assert_equal ["Event A"], headings
+    assert_equal ["Snes Todo", "Genesis Todo", "Unsourced Todo"], row_titles(0)
+  end
+
   private
 
   def create_todo(**attributes)
