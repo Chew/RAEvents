@@ -2,7 +2,7 @@
 
 <div class="btn-group btn-group-sm mb-3" role="group" aria-label="Group by">
   <% @groupings.each do |key, label| %>
-    <%= link_to label, todo_path(group: key), class: "btn #{@grouping == key ? 'btn-primary' : 'btn-outline-primary'}" %>
+    <%= link_to label, todo_path(group: key), class: "btn #{@grouping == key ? 'btn btn-solid theme-primary' : 'btn-outline theme-primary'}" %>
   <% end %>
 </div>
 

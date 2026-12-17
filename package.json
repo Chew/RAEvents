@@ -11,9 +11,9 @@
   "dependencies": {
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.23",
-    "@popperjs/core": "^2.11.8",
+    "@floating-ui/dom": "^1.7.4",
     "autoprefixer": "^10.7.1",
-    "bootstrap": "^5.3.9",
+    "bootstrap": "6.0.0-alpha.2",
     "bootstrap-icons": "^1.13.2",
     "nodemon": "^3.1.14",
     "postcss": "^8.5.34",
