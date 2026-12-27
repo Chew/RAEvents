@@ -1,7 +1,6 @@
 services:
   web:
-    build: .
-    image: ra_events
+    image: ghcr.io/chew/raevents:latest
     container_name: ra_events
     ports:
       - "8345:80"
