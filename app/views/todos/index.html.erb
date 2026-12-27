@@ -1,4 +1,9 @@
-<h1>To-do</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>To-do</h1>
+  <div data-controller="random-row">
+    <button type="button" class="btn btn-sm btn-outline theme-primary" data-action="random-row#pick">Random Achievement</button>
+  </div>
+</div>
 
 <div class="btn-group btn-group-sm mb-3" role="group" aria-label="Group by">
   <% @groupings.each do |key, label| %>

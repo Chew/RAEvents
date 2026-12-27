@@ -23,6 +23,8 @@
       <%= link_to "Show collected (#{@collected_count})", event_path(@event, collected: 1) %>
     <% end %>
   <% end %>
+  ·
+  <%= link_to "Random Achievement", "#", data: { controller: "random-row", action: "random-row#pick" } %>
 </p>
 
 <table class="table align-middle">

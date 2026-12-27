@@ -9,3 +9,6 @@ application.register("event-filter", EventFilterController)
 
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
+
+import RandomRowController from "./random_row_controller"
+application.register("random-row", RandomRowController)
