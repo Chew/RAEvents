@@ -27,7 +27,7 @@ class ImportSourceGamesJob < ApplicationJob
         next if system_data.nil?
 
         system = import_system!(systems[system_data["id"].to_i])
-        game.systems = [system].compact
+        game.systems = [ system ].compact
       end
     end
   end

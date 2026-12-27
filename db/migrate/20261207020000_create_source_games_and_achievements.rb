@@ -57,6 +57,6 @@ class CreateSourceGamesAndAchievements < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
-    add_index :achievement_games, [:achievement_id, :game_id], unique: true, name: "index_achievement_games_on_pair"
+    add_index :achievement_games, [ :achievement_id, :game_id ], unique: true, name: "index_achievement_games_on_pair"
   end
 end

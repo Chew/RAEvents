@@ -4,7 +4,7 @@ class EventAchievement < ApplicationRecord
 
   scope :uncollected, -> { where(collected: false) }
 
-  scope :with_source, -> { where.not(source_achievement_id: nil).or(where.not(potential_achievements: [nil, ""])) }
+  scope :with_source, -> { where.not(source_achievement_id: nil).or(where.not(potential_achievements: [ nil, "" ])) }
 
   before_validation :normalize_potential_achievements
 

@@ -19,7 +19,7 @@ class ImportSourceAchievementsJobTest < ActiveJob::TestCase
       "id" => 1,
       "type" => "achievements",
       "attributes" => { "title" => "First", "points" => 5, "type" => "progression", "unlockPercentage" => 0.25 },
-      "relationships" => { "games" => { "data" => [{ "type" => "games", "id" => 10 }] } }
+      "relationships" => { "games" => { "data" => [ { "type" => "games", "id" => 10 } ] } }
     }
   end
 
@@ -32,17 +32,17 @@ class ImportSourceAchievementsJobTest < ActiveJob::TestCase
   end
 
   test "stores achievement and game attributes with their links" do
-    client = FakeClient.new(achievements: [achievement_resource], games: [game_resource])
+    client = FakeClient.new(achievements: [ achievement_resource ], games: [ game_resource ])
 
-    ImportSourceAchievementsJob.perform_now([1], client: client)
+    ImportSourceAchievementsJob.perform_now([ 1 ], client: client)
 
-    assert_equal [1], client.requested
+    assert_equal [ 1 ], client.requested
     achievement = Achievement.find_by!(ra_id: 1)
     assert_equal "First", achievement.title
     assert_equal 5, achievement.points
     assert_equal "progression", achievement.achievement_type
     assert_in_delta 0.25, achievement.unlock_percentage
-    assert_equal [10], achievement.games.map(&:ra_id)
+    assert_equal [ 10 ], achievement.games.map(&:ra_id)
 
     game = Game.find_by!(ra_id: 10)
     assert_equal "Game", game.title
@@ -51,9 +51,9 @@ class ImportSourceAchievementsJobTest < ActiveJob::TestCase
   end
 
   test "re-importing updates records without duplicating them" do
-    client = FakeClient.new(achievements: [achievement_resource], games: [game_resource])
+    client = FakeClient.new(achievements: [ achievement_resource ], games: [ game_resource ])
 
-    2.times { ImportSourceAchievementsJob.perform_now([1], client: client) }
+    2.times { ImportSourceAchievementsJob.perform_now([ 1 ], client: client) }
 
     assert_equal 1, Achievement.count
     assert_equal 1, Game.count

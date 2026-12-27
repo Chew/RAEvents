@@ -27,7 +27,7 @@ class TodosController < ApplicationController
       achievements.group_by(&:points).sort_by { |points, _| -points ? points : Float::INFINITY }
     when "system"
       achievements.group_by { |a| system_name(a) || "No system" }
-                  .sort_by { |name, _| name == "No system" ? [1, name] : [0, name] }
+                  .sort_by { |name, _| name == "No system" ? [ 1, name ] : [ 0, name ] }
     else
       achievements.group_by(&:event).sort_by { |event, _| event.title.to_s }
     end

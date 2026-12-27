@@ -19,6 +19,6 @@ class CreateSystemsAndGameSystems < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
-    add_index :game_systems, [:game_id, :system_id], unique: true, name: "index_game_systems_on_pair"
+    add_index :game_systems, [ :game_id, :system_id ], unique: true, name: "index_game_systems_on_pair"
   end
 end
