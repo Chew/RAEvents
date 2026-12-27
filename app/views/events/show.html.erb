@@ -64,7 +64,7 @@
         <td>
           <%= button_to (a.collected? ? "Uncollect" : "Collect"), event_achievement_path(a),
                 method: :patch, params: { event_achievement: { collected: !a.collected? } },
-                class: "btn btn-sm btn-outline-success" %>
+                class: "btn btn-sm btn-outline theme-success" %>
         </td>
       </tr>
     <% end %>
