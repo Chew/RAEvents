@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_214200) do
   create_table "achievement_games", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "achievement_id", null: false
     t.bigint "game_id", null: false
@@ -49,13 +49,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010000) do
 
   create_table "event_achievements", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "event_id", null: false
-    t.integer "ra_id"
+    t.integer "ra_id", null: false
     t.integer "source_achievement_id"
-    t.string "title"
-    t.text "description"
-    t.integer "points"
-    t.string "badge_url"
-    t.string "badge_locked_url"
+    t.string "title", null: false
+    t.text "description", null: false
+    t.integer "points", null: false
+    t.string "badge_url", null: false
+    t.string "badge_locked_url", null: false
     t.string "decorator"
     t.datetime "active_from"
     t.datetime "active_until"

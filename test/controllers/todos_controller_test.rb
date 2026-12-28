@@ -112,6 +112,7 @@ class TodosControllerTest < ActionDispatch::IntegrationTest
 
   def create_todo(**attributes)
     EventAchievement.create!({ event: @event, ra_id: EventAchievement.count + 1, collected: false,
+                               description: "Description", badge_url: "/badge.png", badge_locked_url: "/badge_locked.png",
                                active_from: 1.day.ago, active_until: 1.day.from_now }.merge(attributes))
   end
 
@@ -120,6 +121,6 @@ class TodosControllerTest < ActionDispatch::IntegrationTest
   end
 
   def row_titles(table_index)
-    css_select("table")[table_index].css("tbody tr td:nth-child(2)").map { |td| td.text.strip }
+    css_select("table")[table_index].css("tbody tr td:nth-child(2)").map { |td| td.children.first.text.strip }
   end
 end

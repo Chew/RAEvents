@@ -24,7 +24,7 @@ class TodosController < ApplicationController
   def group_achievements(achievements, grouping)
     case grouping
     when "points"
-      achievements.group_by(&:points).sort_by { |points, _| -points ? points : Float::INFINITY }
+      achievements.group_by(&:points).sort_by { |points, _| -points }
     when "system"
       achievements.group_by { |a| system_name(a) || "No system" }
                   .sort_by { |name, _| name == "No system" ? [ 1, name ] : [ 0, name ] }
