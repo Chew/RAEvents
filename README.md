@@ -1,24 +1,45 @@
-# README
+# RA Events Tracker
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple app for tracking your RA events progress.
 
-Things you may want to cover:
+As of right now, this just supports current events with an achievement for each task.
+Auto tracked achievements and a box for rolled achievements are provided.
 
-* Ruby version
+Eventually, events tailored for evergreen will be supported.
 
-* System dependencies
+## Features
 
-* Configuration
+- [x] Import events and achievements
+- [x] Mark achievements as completed
+    - [ ] Do this automatically if possible. Blocked by RA API limitations.
+- [ ] Login with RetroAchievements OAuth. Blocked by RA API limitations.
+- [ ] Custom events (evergreen)
+    - [ ] Custom achievement requirements
+- [ ] User game/achievement import
 
-* Database creation
+## Publicly accessible?
 
-* Database initialization
+Not yet. The website will rely on the upcoming RetroAchievements OAuth API. 
 
-* How to run the test suite
+The codebase also heavily assumes one specific user.
 
-* Services (job queues, cache servers, search engines, etc.)
+## Setup / Development
 
-* Deployment instructions
+Rails so, hope you know Ruby!
 
-* ...
+1. Clone the repository.
+2. Have Ruby 4.0.10 and Bun
+3. `bundle install`
+4. Delete the `config/credentials.yml.enc`
+5. `bin/rails credentials:edit`
+6. Add your RA API Key as `ra_key: [my key]`
+7. Set up a MySQL Database with user `ra` and database name `ra_events_development`.
+8. `bin/rails db:setup`
+9. Probably need `rake assets:precompile` too. Not sure.
+
+### Production
+
+If running in production, you can just build the Dockerfile.
+You still need to do a few steps above because the credentials won't work without the key.
+
+Then just `docker compose build` and `docker compose up`.
